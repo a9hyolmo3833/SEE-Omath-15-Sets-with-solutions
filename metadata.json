@@ -1,0 +1,8 @@
+{
+  "name": "SEE Optional Mathematics 2083",
+  "description": "Bilingual Nepali and English practice platform for SEE Optional Mathematics (Grade 10) featuring 15 curated model sets across Basic, Moderate, and Advanced tiers with step-by-step solutions and interactive diagrams.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

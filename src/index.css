@@ -1,0 +1,345 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-display: 'Bricolage Grotesque', system-ui, -apple-system, sans-serif;
+    --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    --font-ne: 'Noto Sans Devanagari', 'Plus Jakarta Sans', system-ui, sans-serif;
+    --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+  }
+
+  html {
+    font-family: var(--font-body);
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    font-family: var(--font-body);
+    overflow-x: clip;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-mono, .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Bilingual Question & Solution Formatting */
+.math-content .np,
+.math-content .lang-np,
+[lang="ne"] {
+  font-family: var(--font-ne);
+  line-height: 1.85;
+}
+
+.math-content .stem {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.math-content .stem p {
+  margin: 0;
+}
+
+.math-content .en {
+  color: #475569;
+  font-size: 0.96em;
+  line-height: 1.65;
+}
+
+.dark .math-content .en {
+  color: #cbd5e1;
+}
+
+.math-content .np {
+  color: #0f172a;
+  font-size: 1.02em;
+}
+
+.dark .math-content .np {
+  color: #f8fafc;
+}
+
+/* Stem visibility modes */
+.qstem-only-en .stem .np,
+.qstem-only-en .qparts2 .np {
+  display: none;
+}
+
+.qstem-only-en .stem .en,
+.qstem-only-en .qparts2 .en {
+  color: #0f172a;
+  font-size: 1em;
+}
+
+.dark .qstem-only-en .stem .en,
+.dark .qstem-only-en .qparts2 .en {
+  color: #f8fafc;
+}
+
+.qstem-only-np .stem .en,
+.qstem-only-np .qparts2 .en {
+  display: none;
+}
+
+/* Sub-parts (a), (b), (c) inside questions */
+.math-content .qparts2 {
+  list-style: none;
+  margin: 0.95rem 0 0;
+  padding: 0;
+  display: grid;
+  gap: 0.75rem;
+}
+
+.math-content .qparts2 li {
+  display: grid;
+  grid-template-columns: 2.1rem 1fr;
+  gap: 0.35rem;
+  align-items: start;
+  padding-top: 0.55rem;
+  border-top: 1px dashed rgba(148, 163, 184, 0.35);
+}
+
+.math-content .qparts2 li:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.math-content .qparts2 .pl {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: #1d4ed8;
+  line-height: 1.7;
+}
+
+.dark .math-content .qparts2 .pl {
+  color: #60a5fa;
+}
+
+.math-content .qparts2 li > div p {
+  margin: 0;
+}
+
+.math-content .qparts2 li > div p + p {
+  margin-top: 0.25rem;
+}
+
+/* Solution Parts & Indentation */
+.sol-content .part {
+  display: grid;
+  grid-template-columns: 2.25rem 1fr;
+  gap: 0.4rem;
+  padding: 0.75rem 0;
+  border-top: 1px dashed rgba(148, 163, 184, 0.35);
+}
+
+.sol-content .part:first-of-type {
+  border-top: 0;
+  padding-top: 0.2rem;
+}
+
+.sol-content .part-lbl {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: #1d4ed8;
+  padding-top: 0.1rem;
+}
+
+.dark .sol-content .part-lbl {
+  color: #60a5fa;
+}
+
+.sol-content .sol {
+  min-width: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  line-height: 1.8;
+  font-size: 0.96rem;
+  -webkit-overflow-scrolling: touch;
+}
+
+.sol-content .sol .ind {
+  display: inline-block;
+  height: 1px;
+  vertical-align: middle;
+}
+
+@media (max-width: 640px) {
+  .sol-content .sol .ind {
+    max-width: 1.1cm;
+  }
+  .sol-content .part {
+    grid-template-columns: 1.85rem 1fr;
+  }
+}
+
+.sol-content .sol .fin {
+  color: #059669;
+  font-weight: 600;
+}
+
+.dark .sol-content .sol .fin {
+  color: #34d399;
+}
+
+.sol-content .rv-short {
+  margin: 0.85rem 0 0;
+  padding: 0.6rem 0.85rem;
+  border-radius: 0.5rem;
+  background-color: #f1f5f9;
+  border: 1px solid #e2e8f0;
+  font-size: 0.92rem;
+  color: #0f172a;
+}
+
+.dark .sol-content .rv-short {
+  background-color: #1e293b;
+  border-color: #334155;
+  color: #f8fafc;
+}
+
+/* Solution language visibility */
+.sol-mode-en .lang-np {
+  display: none;
+}
+
+.sol-mode-np .lang-en {
+  display: none;
+}
+
+/* Tables inside questions and solutions */
+.math-content .tbl-wrap,
+.sol-content .tbl-wrap {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  margin: 0.75rem 0;
+  -webkit-overflow-scrolling: touch;
+}
+
+.math-content .sol-table,
+.sol-content .sol-table {
+  border-collapse: collapse;
+  font-size: 0.92rem;
+  font-variant-numeric: tabular-nums;
+  margin: 0 auto;
+  background-color: #ffffff;
+}
+
+.dark .math-content .sol-table,
+.dark .sol-content .sol-table {
+  background-color: #0f172a;
+}
+
+.math-content .sol-table td,
+.sol-content .sol-table td,
+.math-content .sol-table th,
+.sol-content .sol-table th {
+  border: 1px solid #cbd5e1;
+  padding: 0.4rem 0.75rem;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.dark .math-content .sol-table td,
+.dark .sol-content .sol-table td,
+.dark .math-content .sol-table th,
+.dark .sol-content .sol-table th {
+  border-color: #334155;
+}
+
+.math-content .sol-table tr.th td,
+.sol-content .sol-table tr.th td {
+  background-color: #f1f5f9;
+  font-weight: 600;
+}
+
+.dark .math-content .sol-table tr.th td,
+.dark .sol-content .sol-table tr.th td {
+  background-color: #1e293b;
+}
+
+/* Responsive JSXGraph Figures */
+.math-content .sol-fig,
+.sol-content .sol-fig {
+  margin: 0.9rem 0;
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  max-width: 100%;
+  overflow: hidden;
+}
+
+.jxg-responsive-frame {
+  position: relative;
+  display: inline-block;
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 0.75rem;
+  padding: 0.5rem;
+  box-sizing: content-box;
+  overflow: hidden;
+}
+
+.dark .jxg-responsive-frame {
+  border-color: #334155;
+}
+
+.jxgbox.fig {
+  background: #ffffff !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  color: #0f172a !important;
+  transform-origin: top left;
+}
+
+.jxgbox.fig .JXGtext {
+  font-family: var(--font-body) !important;
+}
+
+/* MathJax responsive containment across all browsers & viewports */
+mjx-container {
+  max-width: 100%;
+}
+
+mjx-container[display="true"] {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.25rem 0;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Print Stylesheet */
+@media print {
+  header, footer, .no-print {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+  article {
+    break-inside: avoid;
+    border-color: #cbd5e1 !important;
+  }
+}
